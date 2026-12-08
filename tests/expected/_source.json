@@ -1,0 +1,24 @@
+{
+ "what": "2022 원본이 실제로 낸 출력. tests/capture_expected.py로 떴다. 고치지 않는다.",
+ "tag": "legacy-start",
+ "commit": "e6ce35a651f0db50841713cae149db1809024bd4",
+ "python": "3.10.22",
+ "django": "4.0.10",
+ "wagtail": "2.16.3",
+ "frozen_times": {
+  "2022-04-12 화 10:00": "2022-04-12T10:00:00",
+  "2022-04-13 수 10:00": "2022-04-13T10:00:00",
+  "2022-04-17 일 10:00": "2022-04-17T10:00:00"
+ },
+ "default_time": "2022-04-13T10:00:00",
+ "files": [
+  "k1_menu.json",
+  "k2_blog.json",
+  "k3_breads.json",
+  "k4_locations.json",
+  "k5_search.json",
+  "k6_contact.json",
+  "k7_api.json",
+  "k8_data.json"
+ ]
+}

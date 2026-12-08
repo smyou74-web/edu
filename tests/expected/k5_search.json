@@ -1,0 +1,160 @@
+{
+ "screens": {
+  "/search/": {
+   "main_links": [],
+   "main_text": "Search results You didn’t search for anything!",
+   "status": 200,
+   "title": "Wagtail demo bakery"
+  },
+  "/search/?q=": {
+   "main_links": [],
+   "main_text": "Search results You didn’t search for anything!",
+   "status": 200,
+   "title": "Wagtail demo bakery"
+  },
+  "/search/?q=bread": {
+   "main_links": [
+    [
+     "Bagel",
+     "/breads/bagel/"
+    ],
+    [
+     "Black bread",
+     "/breads/black-bread/"
+    ],
+    [
+     "Bread and Circuses",
+     "/blog/bread-circuses/"
+    ],
+    [
+     "The Great Icelandic Baking Show",
+     "/blog/icelandic-baking/"
+    ],
+    [
+     "The Joy of (Baking) Soda",
+     "/blog/joy-baking-soda/"
+    ],
+    [
+     "The Greatest Thing Since Sliced Bread",
+     "/blog/sliced-bread/"
+    ]
+   ],
+   "main_text": "Search results You searched for “bread” Bread Bagel Bread Black bread Blog post: Bread and Circuses Blog post: The Great Icelandic Baking Show Blog post: The Joy of (Baking) Soda Blog post: The Greatest Thing Since Sliced Bread",
+   "status": 200,
+   "title": "Wagtail demo bakery"
+  },
+  "/search/?q=bread&page=2": {
+   "main_links": [
+    [
+     "Bagel",
+     "/breads/bagel/"
+    ],
+    [
+     "Black bread",
+     "/breads/black-bread/"
+    ],
+    [
+     "Bread and Circuses",
+     "/blog/bread-circuses/"
+    ],
+    [
+     "The Great Icelandic Baking Show",
+     "/blog/icelandic-baking/"
+    ],
+    [
+     "The Joy of (Baking) Soda",
+     "/blog/joy-baking-soda/"
+    ],
+    [
+     "The Greatest Thing Since Sliced Bread",
+     "/blog/sliced-bread/"
+    ]
+   ],
+   "main_text": "Search results You searched for “bread” Bread Bagel Bread Black bread Blog post: Bread and Circuses Blog post: The Great Icelandic Baking Show Blog post: The Joy of (Baking) Soda Blog post: The Greatest Thing Since Sliced Bread",
+   "status": 200,
+   "title": "Wagtail demo bakery"
+  },
+  "/search/?q=chocolate": {
+   "main_links": [
+    [
+     "Hof",
+     "/locations/new-york/"
+    ],
+    [
+     "Reykjavik",
+     "/locations/reykjavik/"
+    ],
+    [
+     "Vik",
+     "/locations/london/"
+    ],
+    [
+     "Selfoss",
+     "/locations/wellington/"
+    ],
+    [
+     "Höfn",
+     "/locations/hofn/"
+    ],
+    [
+     "Akranes",
+     "/locations/akranes/"
+    ],
+    [
+     "Desserts with Benefits",
+     "/blog/desserts-benefits/"
+    ]
+   ],
+   "main_text": "Search results You searched for “chocolate” Location: Hof Location: Reykjavik Location: Vik Location: Selfoss Location: Höfn Location: Akranes Blog post: Desserts with Benefits",
+   "status": 200,
+   "title": "Wagtail demo bakery"
+  },
+  "/search/?q=circus": {
+   "main_links": [],
+   "main_text": "Search results No results found",
+   "status": 200,
+   "title": "Wagtail demo bakery"
+  },
+  "/search/?q=lond": {
+   "main_links": [],
+   "main_text": "Search results No results found",
+   "status": 200,
+   "title": "Wagtail demo bakery"
+  },
+  "/search/?q=london": {
+   "main_links": [],
+   "main_text": "Search results No results found",
+   "status": 200,
+   "title": "Wagtail demo bakery"
+  },
+  "/search/?q=yeast": {
+   "main_links": [
+    [
+     "Tracking Wild Yeast",
+     "/blog/wild-yeast/"
+    ]
+   ],
+   "main_text": "Search results You searched for “yeast” Blog post: Tracking Wild Yeast",
+   "status": 200,
+   "title": "Wagtail demo bakery"
+  },
+  "/search/?q=zzzz": {
+   "main_links": [],
+   "main_text": "Search results No results found",
+   "status": 200,
+   "title": "Wagtail demo bakery"
+  },
+  "/search?q=london": {
+   "main_links": [],
+   "main_text": "Search results No results found",
+   "redirects": [
+    [
+     "/search/?q=london",
+     301
+    ]
+   ],
+   "status": 200,
+   "title": "Wagtail demo bakery"
+  }
+ }
+}
