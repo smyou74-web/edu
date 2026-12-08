@@ -9,7 +9,7 @@
 | 이 문서의 절 | 채우는 때 | 채우는 사람 |
 |---|---|---|
 | 목표 · 완료 기준 · 변경 범위 | 올리기 전 | 사람이 정하고 Claude가 받아 적는다 |
-| 유지할 기능 표의 「기대값」 · 「확인하는 테스트」 칸 | 기능 중심 테스트(feature-tests) | 기대값은 〔미정: 누가 · 어떻게 뜨는지〕, 테스트 칸은 Claude(내가 쓰기 확인 창에서 확인) |
+| 유지할 기능 표의 「기대값」 · 「확인하는 테스트」 칸 | 기능 중심 테스트(feature-tests) — 채웠다(태그 `tests-baseline`) | 기대값은 Claude가 `tests/capture_expected.py`를 원본 `.venv`로 한 번 돌려 떴다(사람이 승인, 2026-12-08). 테스트 칸은 Claude |
 
 ## 목표
 
@@ -28,17 +28,20 @@
 
 | 번호 | 유지할 기능 (사람이 읽는 이름) | 기대값 (2022 원본 출력) | 확인하는 테스트 |
 |---|---|---|---|
-| K1 | 메뉴: 홈과 위 메뉴로 모든 화면에 간다. 좁은 화면에서는 ☰ 단추로 메뉴가 열린다 | `tests/expected/` 〔아직 없음〕 | (feature-tests가 채운다) |
-| K2 | 블로그: 글 목록의 순서가 그대로이고, 태그를 누르면 그 태그의 글만 남는다 | `tests/expected/` 〔아직 없음〕 | (feature-tests가 채운다) |
-| K3 | 빵: 빵마다 원산지와 종류가 보인다 | `tests/expected/` 〔아직 없음〕 | (feature-tests가 채운다) |
-| K4 | 매장: 영업시간과 영업 상태 문구가 보인다 | `tests/expected/` 〔아직 없음〕 | (feature-tests가 채운다) |
-| K5 | 검색: 검색하면 맞는 글 · 빵 · 매장이 나온다 | `tests/expected/` 〔아직 없음〕 | (feature-tests가 채운다) |
-| K6 | 문의: 문의를 보내면 감사 화면이 뜬다 | `tests/expected/` 〔아직 없음〕 | (feature-tests가 채운다) |
-| K7 | 외부 연동 API: `/api/v2/pages/` 응답의 항목 이름과 값이 그대로다 | `tests/expected/` 〔아직 없음〕 | (feature-tests가 채운다) |
-| K8 | 데이터: DB의 페이지와 이미지가 그대로다 | `tests/expected/` 〔아직 없음〕 | (feature-tests가 채운다) |
+| K1 | 메뉴: 홈과 위 메뉴로 모든 화면에 간다. 좁은 화면에서는 ☰ 단추로 메뉴가 열린다 | `tests/expected/k1_menu.json` | `tests.test_features.FeatureTests.test_k1_menu` |
+| K2 | 블로그: 글 목록의 순서가 그대로이고, 태그를 누르면 그 태그의 글만 남는다 | `tests/expected/k2_blog.json` | `tests.test_features.FeatureTests.test_k2_blog` |
+| K3 | 빵: 빵마다 원산지와 종류가 보인다 | `tests/expected/k3_breads.json` | `tests.test_features.FeatureTests.test_k3_breads` |
+| K4 | 매장: 영업시간과 영업 상태 문구가 보인다 | `tests/expected/k4_locations.json` | `tests.test_features.FeatureTests.test_k4_locations` |
+| K5 | 검색: 검색하면 맞는 글 · 빵 · 매장이 나온다 | `tests/expected/k5_search.json` | `tests.test_features.FeatureTests.test_k5_search` |
+| K6 | 문의: 문의를 보내면 감사 화면이 뜬다 | `tests/expected/k6_contact.json` | `tests.test_features.FeatureTests.test_k6_contact` |
+| K7 | 외부 연동 API: `/api/v2/pages/` 응답의 항목 이름과 값이 그대로다 | `tests/expected/k7_api.json` | `tests.test_features.FeatureTests.test_k7_api` |
+| K8 | 데이터: DB의 페이지와 이미지가 그대로다 | `tests/expected/k8_data.json` | `tests.test_features.FeatureTests.test_k8_data` |
 
-- 실행마다 바뀌는 부분은 빼고 비교한다: CSRF 토큰, 시각에 따라 바뀌는 매장 영업 상태 문구(K4), 이미지 렌디션 주소. 근거는 `notes/problems.md` 「공통 준비」 4번이다.
-- 테스트를 돌리는 데이터: 〔미정 — 기대값을 뜰 때와 같아야 한다〕
+- 기대값을 뜬 환경은 `tests/expected/_source.json`에 있다(태그 · 커밋 · Python · Django · Wagtail 판 · 고정 시각). 기대값과 테스트는 태그 `tests-baseline`(커밋 `392dff7`)에 있다. 원본 `.venv`에서 `Ran 8 tests … OK`.
+- 테스트가 보는 것: 사람이 보는 글 · 순서 · 링크(글, 주소), API와 사이트맵은 응답 그대로. HTML 태그 · class는 보지 않는다.
+- 실행마다 바뀌는 부분: CSRF 토큰과 그림(렌디션) 주소는 화면 글과 링크만 읽으므로 비교에 들어가지 않는다. 매장 영업 상태 문구(K4)는 빼지 않고, 시각을 2022-04-12 화 · 04-13 수 · 04-17 일 10:00으로 고정해 비교한다(`tests/support.py`의 `FROZEN_TIMES`). `notes/problems.md` 「공통 준비」 4번은 영업 상태를 빼고 비교한다고 적었는데, 이 테스트는 고정해서 비교한다.
+- 원본 버그 B1~B6(화 · 목 늘 닫힘, 요일 코드 노출, 태그 목록 정렬 없음, 태그 화면 제목, 검색 꼬리표 · 2쪽, 빗금 없는 주소 301)은 「지금 동작」이라 기대값에 그대로 있다. 목록은 `tests/test_features.py` 맨 위 설명.
+- 테스트를 돌리는 데이터: 원본 서버와 같은 예제 데이터(`load_initial_data`)를 메모리 테스트 DB에 넣고, 그림은 임시 폴더(MEDIA_ROOT)에 둔다. 기대값을 뜰 때와 같은 `tests/support.py`를 쓴다. 실제 DB `bakerydemodb`와 `bakerydemo/media/`는 쓰지 않는다.
 
 ## 완료 기준 (모두 채워야 「됐다」)
 
@@ -48,8 +51,8 @@
 | D2 | 의존성이 서로 맞는다 | `py -3.15 ..\setup\kituv.py pip check -p <목표 가상환경>` | `All installed packages are compatible` |
 | D3 | Django 점검 | 목표 Python으로 `manage.py check` | `System check identified no issues` |
 | D4 | 마이그레이션이 모델과 맞는다 | 목표 Python으로 `manage.py makemigrations --check --dry-run` | `No changes detected` |
-| D5 | 유지할 기능 | 목표 Python으로 `manage.py test` | K1~K8의 테스트가 모두 실행되고 통과한다. `Ran 0 tests`, `skipped`, `expected failures`가 있으면 통과가 아니다 |
-| D6 | 기대값이 그대로다 | `git status tests/expected` · `git diff <기대값을 커밋한 곳> -- tests/expected` | 둘 다 출력 없음 〔미정: 기대값을 커밋한 곳〕 |
+| D5 | 유지할 기능 | 목표 Python으로 `manage.py test` | K1~K8의 테스트 8개가 모두 실행되고 통과한다(`Ran 8 tests` · `OK`). `Ran 0 tests`, `skipped`, `expected failures`가 있으면 통과가 아니다 |
+| D6 | 기대값이 그대로다 | `git status --short tests/expected` · `git diff tests-baseline -- tests/expected` | 둘 다 출력 없음 |
 | D7 | 막는 문제가 풀렸다 | `notes/problems.md`에서 판정이 「막음」인 문제(P-01~P-04, P-06~P-09, P-11, P-14)의 「확인 방법」 | 문제마다 「완료 상태」를 채운다 |
 
 - 「위험」 문제(P-05, P-10, P-12, P-13, P-15~P-19)는 D5의 K 테스트가 지킨다. 어느 K인지는 `notes/problems.md` 각 문제의 「체크리스트」 칸을 따른다.
